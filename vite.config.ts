@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// `base: './'` keeps every asset URL relative, so the build works from the web root
+// `base: '/forex-simulator/'` keeps every asset URL relative, so the build works from the web root
 // (InfinityFree's htdocs) as well as from any sub-folder.
 export default defineConfig({
   base: './',
@@ -36,7 +36,6 @@ export default defineConfig({
         ],
       },
       workbox: {
-        mode: "development",
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
