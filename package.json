@@ -1,0 +1,39 @@
+{
+  "name": "fx-sim-terminal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline educational Forex trading simulator (installable PWA). All prices are simulated.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:strict": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "dexie": "^4.0.10",
+    "lightweight-charts": "^4.2.0",
+    "lucide-react": ">=0.468.0 <0.480.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.0",
+    "vite-plugin-pwa": "^0.21.0",
+    "vitest": "^3.0.0",
+    "workbox-window": "^7.3.0"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

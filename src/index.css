@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Design tokens: a blue-tinted slate palette (not neutral black) with teal / coral market colours. */
+@theme {
+  --color-canvas: #0b101a;
+  --color-panel: #111826;
+  --color-raised: #172133;
+  --color-raised-2: #1e2b41;
+  --color-line: #243148;
+  --color-ink: #dce4f2;
+  --color-muted: #8190a8;
+  --color-faint: #56647d;
+  --color-accent: #5b8cff;
+  --color-up: #2fc59b;
+  --color-down: #ef5a74;
+  --color-buy: #3a78f2;
+  --color-sell: #e0485f;
+  --color-warn: #f2b44a;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body, #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.35;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+  }
+  *, ::before, ::after {
+    border-color: var(--color-line);
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  input::placeholder {
+    color: var(--color-faint);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+  /* slim scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+
+/* Numbers, prices and symbols stay left-to-right and aligned in RTL layouts. */
+@utility num {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fx-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fx-sheet {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fx-flash-up {
+  from { background-color: color-mix(in srgb, var(--color-up) 28%, transparent); }
+  to { background-color: transparent; }
+}
+@keyframes fx-flash-down {
+  from { background-color: color-mix(in srgb, var(--color-down) 28%, transparent); }
+  to { background-color: transparent; }
+}
+.fx-fade-up { animation: fx-fade-up 0.18s ease-out both; }
+.fx-sheet { animation: fx-sheet 0.2s ease-out both; }
+.fx-flash-up { animation: fx-flash-up 0.7s ease-out; }
+.fx-flash-down { animation: fx-flash-down 0.7s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-fade-up, .fx-sheet, .fx-flash-up, .fx-flash-down { animation: none; }
+}
+
+.safe-b { padding-bottom: env(safe-area-inset-bottom); }
+.safe-t { padding-top: env(safe-area-inset-top); }

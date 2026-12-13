@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b101a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Offline educational Forex trading simulator. All prices are simulated; no real trading." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="FX Sim" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>FX Sim Terminal – Simulated Forex Trading</title>
+    <style>
+      /* Shown until the app mounts: avoids a white flash and doubles as the in-page splash. */
+      html, body { margin: 0; height: 100%; background: #0b101a; color: #8190a8; font-family: system-ui, sans-serif; }
+      #boot { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: .02em; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot">Loading simulator…</div></div>
+    <noscript>This application needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

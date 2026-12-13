@@ -1,0 +1,17 @@
+# Optional: helps Apache-based hosts (e.g. InfinityFree) serve the PWA files correctly.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/json .json
+  AddType text/javascript .js .mjs
+  AddType image/svg+xml .svg
+</IfModule>
+<IfModule mod_headers.c>
+  # The service worker and the app shell must always be revalidated so updates are picked up.
+  <FilesMatch "^(sw\.js|index\.html|manifest\.json|registerSW\.js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # Fingerprinted build assets never change.
+  <FilesMatch "\.(js|css|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#/assets/#"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141f34"/><stop offset="1" stop-color="#0a0f19"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <polyline points="14,41 23,38 32,29 41,31 50,19" fill="none" stroke="#5b8cff" stroke-width="1.6" stroke-linejoin="round"/>
+  <g stroke-width="2" stroke-linecap="round">
+    <line x1="14" y1="35" x2="14" y2="43" stroke="#2fc59b"/><rect x="11.8" y="38" width="4.4" height="3.4" rx="0.8" fill="#2fc59b"/>
+    <line x1="23" y1="34" x2="23" y2="42" stroke="#ef5a74"/><rect x="20.8" y="37" width="4.4" height="2.6" rx="0.8" fill="#ef5a74"/>
+    <line x1="32" y1="28" x2="32" y2="40" stroke="#2fc59b"/><rect x="29.8" y="30" width="4.4" height="7" rx="0.8" fill="#2fc59b"/>
+    <line x1="41" y1="26" x2="41" y2="36" stroke="#ef5a74"/><rect x="38.8" y="29" width="4.4" height="3.6" rx="0.8" fill="#ef5a74"/>
+    <line x1="50" y1="15" x2="50" y2="34" stroke="#2fc59b"/><rect x="47.8" y="19" width="4.4" height="10" rx="0.8" fill="#2fc59b"/>
+  </g>
+  <circle cx="50" cy="19" r="1.5" fill="#fff"/>
+</svg>
