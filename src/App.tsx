@@ -27,16 +27,21 @@ const PAGES: Record<RouteId, ComponentType> = {
   settings: SettingsPage,
 };
 
-function Splash({ step }: { step: TKey }) {
+function Splash({ step, progress }: { step: TKey; progress: number }) {
   const { t } = useI18n();
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 bg-canvas">
       <img src="icons/icon-192.png" alt="" width={72} height={72} className="rounded-2xl" />
       <div className="text-lg font-bold tracking-tight">FX Sim Terminal</div>
       <div className="h-1 w-40 overflow-hidden rounded-full bg-raised">
-        <div className="h-full w-1/2 animate-pulse rounded-full bg-accent" />
+        <div
+          className="h-full animate-pulse rounded-full bg-accent transition-all duration-150"
+          style={{ width: String(Math.round(progress * 100)) + '%' }}
+        />
       </div>
-      <div className="text-xs text-muted">{t(step)}</div>
+      <div className="text-xs text-muted">
+        {t(step)}{progress > 0 ? ' · ' + Math.round(progress * 100) + '%' : ''}
+      </div>
     </div>
   );
 }
@@ -63,6 +68,7 @@ function FatalError({ message }: { message: string }) {
 export default function App() {
   const status = useApp((s) => s.status);
   const step = useApp((s) => s.bootStep);
+  const progress = useApp((s) => s.bootProgress);
   const fatal = useApp((s) => s.fatalError);
   const route = useRoute();
 
@@ -71,7 +77,7 @@ export default function App() {
   }, []);
 
   if (status === 'error') return <FatalError message={fatal ?? 'Unknown error'} />;
-  if (status === 'booting') return <Splash step={step as TKey} />;
+  if (status === 'booting') return <Splash step={step as TKey} progress={progress} />;
 
   const Page = PAGES[route];
   return (

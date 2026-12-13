@@ -13,6 +13,7 @@ export interface Toast {
 export interface AppState {
   status: 'booting' | 'ready' | 'error';
   bootStep: string;
+  bootProgress: number;
   fatalError: string | null;
   storageOk: boolean; // false => IndexedDB unavailable, running in memory only
   persistError: string | null; // last failed save
@@ -35,6 +36,7 @@ export interface AppState {
 export const appStore = createStore<AppState>({
   status: 'booting',
   bootStep: 'boot.storage',
+  bootProgress: 0,
   fatalError: null,
   storageOk: true,
   persistError: null,

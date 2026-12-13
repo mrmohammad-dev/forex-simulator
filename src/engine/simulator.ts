@@ -11,7 +11,7 @@ import {
   openPriceAt,
   type SymbolCandles,
 } from './candles';
-import { generateHistory } from './history';
+import { generateHistory, generateHistoryAsync } from './history';
 import { roundTo } from '../utils/math';
 
 export interface SimSettings {
@@ -70,6 +70,22 @@ export class MarketSimulator {
     const rng = hist.rng;
     const model = new MarketModel(rng, hist.model);
     return new MarketSimulator(seed, rng, model, hist.candles, hist.endTime, settings);
+  }
+
+  /** First-launch factory that keeps the browser responsive. */
+  static async createAsync(
+    seed: number,
+    nowSec: number,
+    settings: SimSettings = DEFAULT_SIM_SETTINGS,
+    onProgress?: (progress: number) => void,
+  ): Promise<MarketSimulator> {
+    const hist = await generateHistoryAsync(seed, nowSec, onProgress);
+    const rng = hist.rng;
+    const model = new MarketModel(rng, hist.model);
+
+    return new MarketSimulator(
+      seed, rng, model, hist.candles, hist.endTime, settings
+    );
   }
 
   /** Resume from persisted state. */

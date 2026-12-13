@@ -156,7 +156,7 @@ export class AppController {
   }
 
   private step(key: TKey): void {
-    appStore.set({ bootStep: key });
+    appStore.set({ bootStep: key, bootProgress: 0 });
   }
 
   private async doBoot(): Promise<void> {
@@ -199,9 +199,15 @@ export class AppController {
     let created = false;
     if (!sim) {
       created = true;
-      sim = MarketSimulator.create(randomSeed(), Date.now() / 1000, settings);
+      sim = await MarketSimulator.createAsync(
+        randomSeed(),
+        Date.now() / 1000,
+        settings,
+        (progress) => appStore.set({ bootProgress: progress })
+      );
     }
     this.sim = sim;
+    appStore.set({ bootProgress: 1 });
     this.lastSave = Date.now();
     if (created) {
       const save = prepareSimulationSave(sim.snapshot(), sim.candles, new Set(), true);
